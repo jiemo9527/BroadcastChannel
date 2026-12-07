@@ -20,7 +20,7 @@
 - Install/dev/build: `pnpm install`, `pnpm dev` or `pnpm start` (`astro dev`), `pnpm build`, `pnpm preview`.
 - Local checks: `pnpm lint`, `pnpm typecheck`, and `pnpm test`; use `pnpm lint:fix` for auto-fix, `pnpm eslint <path>` for focused lint, and `pnpm vitest run <test-file>` for a focused test.
 - `postinstall` installs `simple-git-hooks` when `.git` exists; pre-commit runs `lint-staged` with `eslint --fix`.
-- CI does not validate app behavior: `docker.yml` only builds/pushes the GHCR image, and `sync.yml` only syncs forks from upstream.
+- CI: `docker.yml` runs lint, type checks, app and sync regression tests, then builds and starts the Docker image. Only main publishes the tested image. `sync.yml` prepares an upstream update PR and explicitly dispatches candidate validation; it never auto-merges or overwrites main. See `.github/README.md`.
 
 ## Validation shortcuts
 
