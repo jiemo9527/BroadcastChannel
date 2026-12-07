@@ -12,7 +12,7 @@ def main():
                 assert response.status == 200
                 assert b"Sitemap: /sitemap.xml" in response.read()
             break
-        except (URLError, TimeoutError):
+        except (URLError, TimeoutError, ConnectionError):
             if attempt == 29:
                 raise
             time.sleep(1)
